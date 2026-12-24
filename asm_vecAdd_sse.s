@@ -17,25 +17,25 @@ TEXT ·addAsm(SB), NOSPLIT, $0
 loop:
 
 	// a[0]
-	MOVAPD (SI), X0
-	MOVAPD (DI), X1
+	MOVUPD (SI), X0
+	MOVUPD (DI), X1
 	ADDPD  X0, X1
-	MOVAPD X1, (SI)
+	MOVUPD X1, (SI)
 
-	MOVAPD 16(SI), X2
-	MOVAPD 16(DI), X3
+	MOVUPD 16(SI), X2
+	MOVUPD 16(DI), X3
 	ADDPD  X2, X3
-	MOVAPD X3, 16(SI)
+	MOVUPD X3, 16(SI)
 
-	MOVAPD 32(SI), X4
-	MOVAPD 32(DI), X5
+	MOVUPD 32(SI), X4
+	MOVUPD 32(DI), X5
 	ADDPD  X4, X5
-	MOVAPD X5, 32(SI)
+	MOVUPD X5, 32(SI)
 
-	MOVAPD 48(SI), X6
-	MOVAPD 48(DI), X7
+	MOVUPD 48(SI), X6
+	MOVUPD 48(DI), X7
 	ADDPD  X6, X7
-	MOVAPD X7, 48(SI)
+	MOVUPD X7, 48(SI)
 
 	// update pointers. 4 registers, 2 elements each, 8 bytes per element
 	ADDQ $64, SI

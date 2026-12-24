@@ -17,7 +17,8 @@ TEXT ·Sqrt(SB), NOSPLIT, $0
 	JL   remainder
 
 loop:
-	SQRTPD (SI), X0
+	MOVUPD (SI), X0 // it does not have to be aligned, unlike the operand of SQRTPD
+	SQRTPD X0, X0
 	MOVUPD X0, (SI)
 
 	// we processed 2 elements. Each element is 8 bytes. So jump 16 ahead
