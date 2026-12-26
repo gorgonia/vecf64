@@ -13,7 +13,12 @@ jobs:
         go: [1.25.x, 1.27.x]
         # the assembly is only used with the avx and sse tags
         tags: [none, avx, sse]
-    runs-on: ubuntu-latest
+        os: [ubuntu-latest]
+        include: # on ARM64, the assembly is used unless there is the noasm tag
+        - {go: 1.25.x, tags: none, os: ubuntu-24.04-arm}
+        - {go: 1.27.x, tags: none, os: ubuntu-24.04-arm}
+        - {go: 1.27.x, tags: noasm, os: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.os }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-go@v5
