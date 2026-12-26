@@ -1,4 +1,7 @@
-// +build !avx,!sse
+//go:build !avx && !sse && (!arm64 || noasm)
+// +build !avx
+// +build !sse
+// +build !arm64 noasm
 
 package vecf64
 
