@@ -28,15 +28,10 @@ func Mul(a, b []float64) {
 	}
 }
 
-// Div performs a̅ ÷ b̅. a̅ will be clobbered
+// Div performs a̅ ÷ b̅. a̅ will be clobbered. The result of a division by zero is ±Inf, or NaN for 0 ÷ 0
 func Div(a, b []float64) {
 	b = b[:len(a)]
 	for i, v := range a {
-		if b[i] == 0 {
-			a[i] = math.Inf(0)
-			continue
-		}
-
 		a[i] = v / b[i]
 	}
 }
@@ -53,4 +48,13 @@ func InvSqrt(a []float64) {
 	for i, v := range a {
 		a[i] = float64(1) / math.Sqrt(v)
 	}
+}
+
+// Sum sums a slice of float64 and returns a float64
+func Sum(a []float64) float64 {
+	var retVal float64
+	for _, v := range a {
+		retVal += v
+	}
+	return retVal
 }

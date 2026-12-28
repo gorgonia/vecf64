@@ -3,14 +3,6 @@
 
 package vecf64
 
-/*
-
-IMPORTANT NOTE:
-
-Currently Div does not handle division by zero correctly. It returns a NaN instead of +Inf
-
-*/
-
 import (
 	"math"
 	"testing"
@@ -30,7 +22,7 @@ func TestDiv(t *testing.T) {
 	}
 	Div(a, a)
 	assert.Equal(correct[1:], a[1:])
-	assert.Equal(true, math.IsInf(a[0], 0), "a[0] is: %v", a[0])
+	assert.Equal(true, math.IsNaN(a[0]), "a[0] is: %v", a[0])
 
 	b := Range(niceprime, 2*niceprime-1)
 	for i := range correct {
@@ -39,7 +31,7 @@ func TestDiv(t *testing.T) {
 
 	Div(a, b)
 	assert.Equal(correct[1:], a[1:])
-	assert.Equal(true, math.IsInf(a[0], 0), "a[0] is: %v", a[0])
+	assert.Equal(true, math.IsNaN(a[0]), "a[0] is: %v", a[0])
 
 	/* Weird Corner Cases*/
 
