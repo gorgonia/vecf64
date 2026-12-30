@@ -55,9 +55,20 @@ func InvSqrt(a []float64) {
 
 // Sum sums a slice of float64 and returns a float64
 func Sum(a []float64) float64 {
-	var retVal float64
-	for _, v := range a {
-		retVal += v
+	// The processor can add to several sums at the same time
+	var s0, s1, s2, s3, s4, s5, s6, s7 float64
+	for ; len(a) >= 8; a = a[8:] {
+		s0 += a[0]
+		s1 += a[1]
+		s2 += a[2]
+		s3 += a[3]
+		s4 += a[4]
+		s5 += a[5]
+		s6 += a[6]
+		s7 += a[7]
 	}
-	return retVal
+	for _, v := range a {
+		s0 += v
+	}
+	return (s0 + s1 + s2 + s3) + (s4 + s5 + s6 + s7)
 }
